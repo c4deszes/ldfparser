@@ -389,3 +389,12 @@ def test_frame_encoding_with_optional_padding1():
     })
 
     assert list(content) == [255, 250]  # 10 | ( 1 << 7 | 0x70) = 250
+
+
+@pytest.mark.unit
+def test_frame_raw_encoding_list_with_array_signal():
+    signal1 = LinSignal('Signal_1', 8, 0)
+    signal2 = LinSignal('Signal_2', 24, [1, 2, 3])
+    frame = LinUnconditionalFrame(1, 'Frame_1', 4, {0: signal1, 8: signal2})
+
+    assert list(frame.encode_raw([5, [6, 7, 8]])) == [5, 6, 7, 8]

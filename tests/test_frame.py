@@ -2,7 +2,7 @@ import pytest
 
 from ldfparser.frame import LinUnconditionalFrame
 from ldfparser.signal import LinSignal
-from ldfparser.encoding import LinSignalEncodingType, LogicalValue, PhysicalValue
+from ldfparser.encoding import ASCIIValue, BCDValue, LinSignalEncodingType, LogicalValue, PhysicalValue
 
 @pytest.mark.unit
 def test_frame_raw_encoding():
@@ -389,3 +389,22 @@ def test_frame_encoding_with_optional_padding1():
     })
 
     assert list(content) == [255, 250]  # 10 | ( 1 << 7 | 0x70) = 250
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    ['converter', 'value', 'content'],
+    [
+        (BCDValue(), 123, [0, 1, 2, 3]),
+        (ASCIIValue(), 'ABC', [0, 0x41, 0x42, 0x43])
+    ]
+)
+def test_frame_encode_decode_bcd_ascii(converter, value, content):
+    signal1 = LinSignal('Signal_1', 8, 0)
+    signal2 = LinSignal('Signal_2', 24, [0, 0, 0])
+    frame = LinUnconditionalFrame(1, 'Frame_1', 4, {0: signal1, 8: signal2})
+    encoding_types = {'Signal_2': LinSignalEncodingType('Encoding', [converter])}
+
+    encoded = frame.encode({'Signal_1': 0, 'Signal_2': value}, encoding_types)
+    assert list(encoded) == content
+    assert frame.decode(encoded, encoding_types) == {'Signal_1': 0, 'Signal_2': value}

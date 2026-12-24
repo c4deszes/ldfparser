@@ -115,6 +115,8 @@ class BCDValue(ValueConverter):
     def decode(self, value: List[int], signal: 'LinSignal', keep_unit: bool = False) -> int:
         out = 0
         length = int(signal.width / 8)
+        if isinstance(value, int):
+            value = value.to_bytes(length, 'big')
         for i in range(length):
             if value[i] > 9:
                 raise ValueError('bcd digit larger than 9')
@@ -130,6 +132,8 @@ class ASCIIValue(ValueConverter):
         return list(value.encode())
 
     def decode(self, value: List[int], signal: 'LinSignal', keep_unit: bool = False) -> str:
+        if isinstance(value, int):
+            value = value.to_bytes(int(signal.width / 8), 'big')
         return bytes(value).decode()
 
 class LinSignalEncodingType():

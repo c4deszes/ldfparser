@@ -161,8 +161,10 @@ class LinUnconditionalFrame(LinFrame):
 
             if signal.is_array():
                 if not isinstance(value, list):
-                    num_of_bytes = int(signal.width / 8)
-                    value = [b for b in int.to_bytes(encoder(value, signal), num_of_bytes, "big")]
+                    value = encoder(value, signal)
+                    # BCD and ASCII encoders already return a list of bytes
+                    if isinstance(value, int):
+                        value = list(value.to_bytes(int(signal.width / 8), "big"))
                 converted[signal_name] = value
             else:
                 converted[signal_name] = encoder(value, signal)

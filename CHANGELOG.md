@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- BCD and ASCII array signals can be encoded and decoded in frames
+
 ## [0.26.0] - 2025-01-27
 
 ### Changed

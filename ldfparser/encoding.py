@@ -105,7 +105,7 @@ class BCDValue(ValueConverter):
     """
 
     def encode(self, value: int, signal: 'LinSignal') -> List[int]:
-        if value > 10**int(signal.width / 8):
+        if value >= 10**int(signal.width / 8):
             raise ValueError(f"cannot convert value {value} to bcd, out of {signal} bounds")
         bcd = []
         for i in range(int(signal.width / 8) - 1, -1, -1):

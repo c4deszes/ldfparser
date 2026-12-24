@@ -194,3 +194,9 @@ def test_encode_signal_ascii():
 
     signal_type = LinSignalEncodingType('TextType', [text_value])
     assert signal_type.encode("ABC", text_signal) == [65, 66, 67]
+
+
+@pytest.mark.unit
+def test_encode_bcd_first_out_of_bounds_value():
+    with pytest.raises(ValueError):
+        BCDValue().encode(100, LinSignal('Counter', 16, [0, 0]))

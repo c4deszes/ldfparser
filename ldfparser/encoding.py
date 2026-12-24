@@ -66,7 +66,7 @@ class PhysicalValue(ValueConverter):
             raise ValueError(f"value: {value} out of range ({self.phy_min}, {self.phy_max})")
 
         decoded = float(value * self.scale + self.offset)
-        if keep_unit:
+        if keep_unit and self.unit is not None:
             return f"{decoded:.03f} {self.unit}"
         return decoded
 

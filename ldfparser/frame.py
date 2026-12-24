@@ -189,7 +189,7 @@ class LinUnconditionalFrame(LinFrame):
         for signal in signals:
             if isinstance(signal, int):
                 message.append(signal)
-            elif isinstance(signal, List[int]):
+            elif isinstance(signal, List):
                 message += signal
         return message
 

@@ -194,3 +194,9 @@ def test_encode_signal_ascii():
 
     signal_type = LinSignalEncodingType('TextType', [text_value])
     assert signal_type.encode("ABC", text_signal) == [65, 66, 67]
+
+
+@pytest.mark.unit
+def test_decode_physical_keep_unit_without_unit():
+    value = PhysicalValue(phy_min=0, phy_max=100, scale=2, offset=1)
+    assert value.decode(3, LinSignal('Signal', 8, 0), keep_unit=True) == 7.0
